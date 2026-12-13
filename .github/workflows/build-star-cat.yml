@@ -1,0 +1,31 @@
+name: Build Star Cat font
+
+on:
+  push:
+    paths:
+      - "786630-middle.png"
+      - "build_font.py"
+      - ".github/workflows/build-star-cat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fontTools
+        run: python -m pip install fonttools
+      - name: Build color font from original PNG
+        run: python build_font.py
+      - name: Upload TTF
+        uses: actions/upload-artifact@v4
+        with:
+          name: Star-Cat-font
+          path: Star-Cat.ttf
+          if-no-files-found: error
